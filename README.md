@@ -4,7 +4,7 @@ A C++ Data Structures and Algorithms (DSA) course project for managing a library
 
 ## Project status
 
-This repository is a team-ready project scaffold, not a finished application. The custom singly linked list and linked queue and their demo programs are implemented. Most other source, header, and test files are placeholders intended for the team assignments below. At present, the runnable programs are the two data-structure demos.
+This repository is a team-ready project scaffold, not a finished application. The custom singly linked list and linked queue and their demo programs are implemented. Public headers now define the planned contracts for the remaining data structures, domain models, repositories, services, application facade, and UI boundaries; their source implementations and tests are still to be completed by the team. At present, the runnable programs are the two data-structure demos.
 
 ## Clone the repository
 
@@ -55,27 +55,28 @@ Both launchers configure and build the selected demo with CMake, then run it. Ge
 
 ## Five-person work division
 
-The assignments below name one owner for each area and its tests, to reduce conflicts and let everyone work against public headers or local test doubles instead of waiting for another person's implementation. The scope is balanced across independent DSA, catalog, circulation, reports/persistence, and application work. Ask the team before changing another person's owned files; coordinate interface changes before merging.
+The assignments below name one owner for each area and its tests, to reduce conflicts and let everyone work against the public interfaces or local test doubles instead of waiting for another person's implementation. The scope is balanced across independent DSA, catalog, circulation, reports/persistence, and application work. Public header signatures and the shared contracts below are the starting agreement; coordinate any interface change before merging.
 
 | Member | Owns | Main deliverable |
 | --- | --- | --- |
-| **1 — Absariw Mesafint** (`UGR/0742/17`) | All files under `include/library_management/data_structures/`, `src/data_structures/`, `tests/unit/data_structures/`; `examples/`; `benchmarks/search_benchmark.cpp` | Complete, test, and demonstrate the custom linked list, queue, stack, hash table, BST, min-heap, and sorting algorithm. Build the linear-search vs. hash-table vs. BST benchmark. This work has no dependency on library-domain classes. |
-| **2 — Beza Mitiku** (`UGR/5114/17`) | `include/library_management/domain/book.h`, `include/library_management/domain/member.h`; `src/domain/book.cpp`, `src/domain/member.cpp`; book/member repository headers and sources; catalog service header/source; book/member/catalog unit tests | Define book/member records, catalog CRUD, and search by ID, ISBN, title, author, and category. Use the agreed public data-structure contracts; make local test doubles for indexes if those implementations are not ready. |
-| **3 — Dagmawi Zelealem** (`UGR/0077/17`) | Loan domain header/source; loan repository header/source; circulation service header/source; loan and circulation unit tests | Implement borrowing, returns, due dates, overdue/fine calculations, reservations, and member loan history. Test against the book/member repository interfaces using fakes so catalog implementation timing does not block this work. |
-| **4 — Fikiretsion Tasew** (`UGR/8585/17`) | Report and persistence service headers/sources; report and persistence unit tests; `docs/complexity_analysis.md`, `docs/test_cases.md` | Implement inventory/popularity/overdue reports and file save/load; document complexity and test cases. Work with fixture records or a small fake data provider and do not depend on the UI. |
-| **5 — Gebremariam Godad** (`UGR/2596/17`) | `include/library_management/library.h`, `src/library.cpp`; UI headers/sources; `src/app/main.cpp`; `tests/integration/library_workflow_test.cpp`; `CMakeLists.txt` | Integrate the completed public APIs behind the `Library` facade, build the console menu and input validation, and run workflow tests. Keep the GUI adapter framework-neutral until the GUI phase is agreed. Coordinate integration rather than reimplementing another member's module. |
+| **1 — Absariw Mesafint** (`UGR/0742/17`) | `src/data_structures/`, `tests/unit/data_structures/`; `examples/`; `benchmarks/search_benchmark.cpp`; data-structure headers only if an agreed contract needs correction | Implement, test, and demonstrate the custom list, queue, stack, hash table, BST, min-heap, and sorting algorithm. Build the linear-search vs. hash-table vs. BST benchmark. This work has no dependency on library-domain classes. |
+| **2 — Beza Mitiku** (`UGR/5114/17`) | `src/domain/book.cpp`, `src/domain/member.cpp`; `src/repositories/book_repository.cpp`, `src/repositories/member_repository.cpp`; `src/services/catalog_service.cpp`; book/member/catalog unit tests | Implement the book/member models, repository contracts, catalog CRUD, and ID/ISBN/title/author/category search against the published headers. Use local fake indexes or repository doubles if Person 1's implementations are not ready. |
+| **3 — Dagmawi Zelealem** (`UGR/0077/17`) | `src/domain/loan.cpp`; `src/repositories/loan_repository.cpp`; `src/services/circulation_service.cpp`; loan and circulation unit tests | Implement borrowing, returns, due dates, overdue/fine calculations, per-book reservations, and member history against the published interfaces. Use fake book/member repositories in tests so catalog implementation timing does not block this work. |
+| **4 — Fikiretsion Tasew** (`UGR/8585/17`) | `src/services/report_service.cpp`, `src/services/persistence_service.cpp`; report and persistence unit tests; `docs/complexity_analysis.md`, `docs/test_cases.md` | Implement inventory/popularity/overdue reports and file save/load against the domain/repository contracts. Work with fixture records or fake repositories and do not depend on the UI. |
+| **5 — Gebremariam Godad** (`UGR/2596/17`) | `src/library.cpp`; UI headers/sources; `src/app/main.cpp`; `tests/integration/library_workflow_test.cpp`; `CMakeLists.txt` | Implement the facade, console menu and input validation, then integrate the completed modules and run workflow tests. Keep the GUI adapter framework-neutral until the GUI phase is agreed. Coordinate integration rather than reimplementing another member's module. |
 
 ### How to work independently
 
-- Agree on function signatures in each public `.h` file first. The owner of a module implements its `.cpp` and tests without changing another module's internals.
+- The public `.h` signatures in this scaffold are the agreed starting contracts. A module owner implements its `.cpp` and tests without changing another module's internals; propose shared signature changes before editing them.
 - Use fake repositories, fixture records, or small local test doubles when another module is unfinished; replace them with the real implementation during integration.
 - Keep dependencies one-way: data structures do not know about library records; domain records do not know about repositories; services use records and repository APIs; the console and future GUI call the `Library` facade/services.
-- Do not expose internal node pointers or ownership across modules. Avoid standard-library containers/algorithms for core DSA logic; use the team's own structures and the agreed raw-array/output-parameter conventions.
+- Do not expose internal node pointers or ownership across modules. Avoid standard-library containers/algorithms for core DSA logic; use the team's own structures and the raw-array/output-parameter conventions declared in the headers. Array APIs receive a capacity and report the number of records written.
+- Mutating repository, catalog, and circulation operations return `OperationStatus` so services and the UI can distinguish invalid input, duplicates, unavailable books, already-returned loans, and other outcomes. Query methods use `bool` for found/success and caller-owned output arrays for multiple results.
 - Member 5 coordinates final integration and `CMakeLists.txt`; each feature owner supplies their sources and tests rather than directly editing another member's implementation.
 
 ## File-by-file guide
 
-Files marked as placeholders are intentionally empty until their owner implements them. A header declares a module's public types and operations; its matching source file will contain the implementation.
+Public headers declare types, method signatures, and cross-module rules. Except for the linked list and queue, matching implementation files are still placeholders for their assigned owners; tests, benchmark, and design documents are also planned work rather than completed functionality.
 
 ### Project and run files
 
@@ -93,24 +94,25 @@ Files marked as placeholders are intentionally empty until their owner implement
 | --- | --- |
 | `data_structures/singly_linked_list.h` | Public operations for the custom singly linked list. |
 | `data_structures/linked_queue.h` | Public operations for the custom FIFO linked queue. |
-| `data_structures/linked_stack.h` | Contract for the custom LIFO stack. |
-| `data_structures/hash_table.h` | Contract for a custom hash table with collision handling. |
-| `data_structures/binary_search_tree.h` | Contract for a custom BST used for ordered lookup/listing. |
-| `data_structures/min_heap.h` | Contract for a custom min-heap ordered by due date. |
-| `data_structures/sorting.h` | Public declaration(s) for the project's own sorting algorithm. |
-| `domain/book.h` | Book data model and its basic operations. |
-| `domain/member.h` | Member data model and its basic operations. |
-| `domain/loan.h` | Loan data model, including borrower/book IDs and loan dates/state. |
-| `repositories/book_repository.h` | Book storage and lookup interface, separated from services and UI. |
-| `repositories/member_repository.h` | Member storage and lookup interface. |
-| `repositories/loan_repository.h` | Loan storage and lookup interface. |
-| `services/catalog_service.h` | Book/member catalog operations and book search interface. |
-| `services/circulation_service.h` | Borrow, return, reservation, overdue, fine, and loan-history operations. |
-| `services/report_service.h` | Inventory, popular-books, and overdue-report interface. |
-| `services/persistence_service.h` | File save/load interface for library data. |
-| `library.h` | Application-facing facade that will connect the core services without exposing implementation details. |
-| `ui/console_menu.h` | Console interaction and input-validation interface. |
-| `ui/gui_adapter.h` | Framework-neutral boundary for a future GUI to call the same application functionality. |
+| `common/operation_status.h` | Shared outcome codes used by catalog, circulation, and application operations. |
+| `data_structures/linked_stack.h` | API for the custom string stack, including `push`, `pop`, and `peek`. |
+| `data_structures/hash_table.h` | API for a string-key/value separate-chaining hash table. |
+| `data_structures/binary_search_tree.h` | API for an ordered key/value BST with in-order array output. |
+| `data_structures/min_heap.h` | Due-date/loan-ID heap entry and min-heap API. |
+| `data_structures/sorting.h` | Declaration for the project's stable string merge sort. |
+| `domain/book.h` | Book fields and operations for copy counts and availability. |
+| `domain/member.h` | Member ID, name, and contact model. |
+| `domain/loan.h` | Loan IDs, timestamps, return state, and overdue query. |
+| `repositories/book_repository.h` | Abstract book storage, lookup, and caller-owned array-copy contract. |
+| `repositories/member_repository.h` | Abstract member storage and lookup contract. |
+| `repositories/loan_repository.h` | Abstract loan storage, member-history, and array-copy contract. |
+| `services/catalog_service.h` | Book/member CRUD and exact title/author/category search API. |
+| `services/circulation_service.h` | Borrow, return, reservations, history, overdue, and fine API. |
+| `services/report_service.h` | Inventory, popularity, and overdue report data/API. |
+| `services/persistence_service.h` | File save/load API using repository interfaces. |
+| `library.h` | Application facade shared by console and future GUI clients. |
+| `ui/console_menu.h` | Console menu API with injectable input/output streams. |
+| `ui/gui_adapter.h` | Framework-neutral bridge to the shared `Library` facade. |
 
 ### Implementations and examples
 
