@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.10)
 project(library_management LANGUAGES CXX)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 add_library(library_management_core
   src/data_structures/binary_search_tree.cpp
   src/data_structures/hash_table.cpp
@@ -37,3 +39,11 @@ add_executable(linked_queue_demo
   examples/linked_queue_demo.cpp
 )
 target_link_libraries(linked_queue_demo PRIVATE library_management_core)
+
+enable_testing()
+
+add_executable(linked_stack_test
+  tests/unit/data_structures/linked_stack_test.cpp
+)
+target_link_libraries(linked_stack_test PRIVATE library_management_core)
+add_test(NAME linked_stack_test COMMAND linked_stack_test)

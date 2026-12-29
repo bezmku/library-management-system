@@ -3,7 +3,8 @@
 /CMakeFiles/
 /CMakeCache.txt
 /compile_commands.json
-.vscode/
+.vscode/*
+!.vscode/settings.json
 *.o
 *.a
 *.so
