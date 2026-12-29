@@ -18,6 +18,10 @@ private:
   BookRepository &books;
   MemberRepository &members;
   LoanRepository &loans;
+  // Pending reservations across all books, stored as "bookId|memberId" in
+  // arrival order. Read-only operations rotate the queue and restore its
+  // order, which is why this member is mutable.
+  mutable LinkedQueue reservations;
 
 public:
   CirculationService(BookRepository &books, MemberRepository &members,
