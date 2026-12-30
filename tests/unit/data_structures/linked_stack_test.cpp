@@ -30,6 +30,8 @@ void testEmptyStack() {
   stack.clear();
   expect(stack.isEmpty(), "clear keeps an empty stack empty");
   expect(stack.size() == 0, "clear resets an empty stack size to zero");
+  expect(!stack.pop(value), "repeated pop remains false on an empty stack");
+  expect(value == "unchanged", "repeated empty pop preserves output");
 }
 
 void testOneElementStack() {
@@ -91,6 +93,11 @@ void testClearAndReuse() {
   expect(stack.pop(value) && value == "reused-two", "reused stack pops correctly");
   expect(stack.pop(value) && value == "reused-one", "reused stack drains correctly");
   expect(stack.isEmpty(), "reused stack becomes empty");
+
+  stack.push("");
+  expect(stack.peek(value) && value.empty(), "empty string is a valid stack value");
+  expect(stack.pop(value) && value.empty(), "empty string can be popped");
+  expect(stack.isEmpty(), "stack empties after popping empty string");
 }
 
 void testCopyingIsPrevented() {

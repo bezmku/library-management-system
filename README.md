@@ -4,7 +4,7 @@ A C++ Data Structures and Algorithms (DSA) course project for managing a library
 
 ## Project status
 
-This repository is a team-ready project scaffold, not a finished application. The custom singly linked list and linked queue and their demo programs are implemented. Public headers now define the planned contracts for the remaining data structures, domain models, repositories, services, application facade, and UI boundaries; their source implementations and tests are still to be completed by the team. At present, the runnable programs are the two data-structure demos.
+This repository is a team project in progress, not a finished application. The custom list, queue, stack, hash table, binary search tree, min-heap, and stable merge sort are implemented with unit tests; the list and queue also have demos, and the search benchmark compares linear, hash-table, and BST lookup. Domain, repository, service, application, and UI modules remain in progress.
 
 ## Clone the repository
 
@@ -76,7 +76,7 @@ The assignments below name one owner for each area and its tests, to reduce conf
 
 ## File-by-file guide
 
-Public headers declare types, method signatures, and cross-module rules. Except for the linked list and queue, matching implementation files are still placeholders for their assigned owners; tests, benchmark, and design documents are also planned work rather than completed functionality.
+Public headers declare types, method signatures, and cross-module rules. The data-structure implementations, unit tests, list/queue demos, and search benchmark are present; other module implementations and design documents are being completed by their assigned owners.
 
 ### Project and run files
 
@@ -120,11 +120,11 @@ Public headers declare types, method signatures, and cross-module rules. Except 
 | --- | --- |
 | `src/data_structures/singly_linked_list.cpp` | Implementation of the custom singly linked list. |
 | `src/data_structures/linked_queue.cpp` | Implementation of the custom linked FIFO queue. |
-| `src/data_structures/linked_stack.cpp` | Implementation placeholder for the custom stack. |
-| `src/data_structures/hash_table.cpp` | Implementation placeholder for the custom hash table. |
-| `src/data_structures/binary_search_tree.cpp` | Implementation placeholder for the custom BST. |
-| `src/data_structures/min_heap.cpp` | Implementation placeholder for the custom min-heap. |
-| `src/data_structures/sorting.cpp` | Implementation placeholder for the project's sorting algorithm. |
+| `src/data_structures/linked_stack.cpp` | Implementation of the custom linked stack. |
+| `src/data_structures/hash_table.cpp` | Separate-chaining string hash table implementation. |
+| `src/data_structures/binary_search_tree.cpp` | Ordered key/value BST implementation. |
+| `src/data_structures/min_heap.cpp` | Dynamically growing due-date min-heap implementation. |
+| `src/data_structures/sorting.cpp` | Stable string merge-sort implementation. |
 | `src/domain/book.cpp` | Book model implementation. |
 | `src/domain/member.cpp` | Member model implementation. |
 | `src/domain/loan.cpp` | Loan model implementation. |
@@ -161,7 +161,7 @@ Public headers declare types, method signatures, and cross-module rules. Except 
 | `tests/unit/reports/report_service_test.cpp` | Unit-test location for inventory, popularity, and overdue reports. |
 | `tests/unit/persistence/persistence_service_test.cpp` | Unit-test location for saving and restoring records. |
 | `tests/integration/library_workflow_test.cpp` | Planned end-to-end test for a workflow across the library services. |
-| `benchmarks/search_benchmark.cpp` | Planned comparison of linear search, the custom hash table, and the custom BST at multiple data sizes. |
+| `benchmarks/search_benchmark.cpp` | Comparison of linear search, the custom hash table, and the custom BST at multiple data sizes. |
 | `docs/complexity_analysis.md` | Complexity analysis for the implemented structures and main operations. |
 | `docs/test_cases.md` | Project test-case checklist, including validation and error scenarios. |
 
