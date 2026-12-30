@@ -27,19 +27,20 @@ public:
   BinarySearchTree();
   ~BinarySearchTree();
 
-  // Average O(log n), worst-case O(n): adds a unique key/value pair.
+  // Average O(log n), worst-case O(n) time; O(1) auxiliary space.
   bool insert(const std::string &key, const std::string &value);
 
-  // Average O(log n), worst-case O(n): removes the exact key/value pair.
+  // Average O(log n), worst-case O(n) time; O(1) auxiliary space.
   bool remove(const std::string &key, const std::string &value);
 
-  // Average O(log n), worst-case O(n): copies one value for the key.
+  // Average O(log n), worst-case O(n) time; O(1) auxiliary space.
   bool findFirst(const std::string &key, std::string &value) const;
 
-  // Average O(log n), worst-case O(n): tests for an exact pair.
+  // Average O(log n), worst-case O(n) time; O(1) auxiliary space.
   bool contains(const std::string &key, const std::string &value) const;
 
-  // O(n): copies entries in key/value order. Returns false if output arrays
+  // O(n) time and O(n) auxiliary space: copies entries in key/value order.
+  // Returns false if output arrays
   // are null or too small; written reports how many entries were copied.
   bool copyInOrder(std::string *keys, std::string *values, int capacity,
                    int &written) const;
@@ -47,7 +48,7 @@ public:
   // O(1): returns the number of pairs.
   int size() const;
 
-  // O(n): releases every node and resets the tree.
+  // O(n) time and O(1) auxiliary space: releases every node and resets the tree.
   void clear();
 };
 

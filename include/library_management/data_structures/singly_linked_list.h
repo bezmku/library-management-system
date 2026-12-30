@@ -26,22 +26,22 @@ public:
   SinglyLinkedList();
   ~SinglyLinkedList();
 
-  // O(1): adds a value at the beginning of the list.
+  // O(1) time and O(1) auxiliary space: adds a value at the beginning.
   void prepend(const std::string &value);
 
-  // O(1): adds a value at the end using the tail pointer.
+  // O(1) time and O(1) auxiliary space: appends using the tail pointer.
   void append(const std::string &value);
 
-  // O(n): inserts at an index from 0 through size(); invalid indexes return false.
+  // O(n) time and O(1) auxiliary space: inserts at [0, size()]; invalid indexes fail.
   bool insertAt(int index, const std::string &value);
 
-  // O(n): removes the value at an index; invalid indexes return false.
+  // O(n) time and O(1) auxiliary space: removes an indexed value; invalid indexes fail.
   bool removeAt(int index);
 
-  // O(n): copies the value at an index to output; invalid indexes return false.
+  // O(n) time and O(1) auxiliary space: copies an indexed value; invalid indexes fail.
   bool getAt(int index, std::string &output) const;
 
-  // O(n): checks whether a value is present.
+  // O(n) time and O(1) auxiliary space: checks whether a value is present.
   bool contains(const std::string &value) const;
 
   // O(1): returns the number of nodes.
@@ -50,10 +50,10 @@ public:
   // O(1): checks whether the list has no nodes.
   bool isEmpty() const;
 
-  // O(n): prints all values in list order.
+  // O(n) time and O(1) auxiliary space: prints all values in list order.
   void print(std::ostream &output) const;
 
-  // O(n): deletes every node and resets the list to empty.
+  // O(n) time and O(1) auxiliary space: deletes every node and resets the list.
   void clear();
 };
 

@@ -5,7 +5,7 @@
 
 namespace library_management {
 
-// Stable O(n log n) merge sort using a temporary raw array.
+// Stable O(n log n) time, O(n) auxiliary-space merge sort using a raw array.
 // Returns false for a null array when count is positive; otherwise true.
 bool mergeSort(std::string *values, int count);
 

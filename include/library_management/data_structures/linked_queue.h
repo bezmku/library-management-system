@@ -25,13 +25,13 @@ public:
   LinkedQueue();
   ~LinkedQueue();
 
-  // O(1): adds a value at the back of the queue.
+  // O(1) time and O(1) auxiliary space: adds a value at the back.
   void enqueue(const std::string &value);
 
-  // O(1): removes the front value; returns false if the queue is empty.
+  // O(1) time and O(1) auxiliary space: removes the front value; false if empty.
   bool dequeue(std::string &output);
 
-  // O(1): copies the front value to output without removing it.
+  // O(1) time and O(1) auxiliary space: copies the front value without removing it.
   bool peek(std::string &output) const;
 
   // O(1): returns the number of queued values.
@@ -40,7 +40,7 @@ public:
   // O(1): checks whether the queue is empty.
   bool isEmpty() const;
 
-  // O(n): deletes every node and resets the queue to empty.
+  // O(n) time and O(1) auxiliary space: deletes every node and resets the queue.
   void clear();
 };
 

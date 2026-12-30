@@ -26,18 +26,18 @@ private:
   HashTable &operator=(const HashTable &) = delete;
 
 public:
-  // O(bucketCount): creates a table with the requested number of buckets;
+  // O(bucketCount) time and space: creates the requested bucket array;
   // non-positive capacities use the implementation's default capacity.
   explicit HashTable(int initialBucketCount = 101);
   ~HashTable();
 
-  // Expected O(1), worst-case O(n): inserts or replaces a non-empty key.
+  // Expected O(1), worst-case O(n) time; O(1) auxiliary space (new entry O(1)).
   bool put(const std::string &key, const std::string &value);
 
-  // Expected O(1), worst-case O(n): copies a matching value to output.
+  // Expected O(1), worst-case O(n) time and O(1) auxiliary space.
   bool get(const std::string &key, std::string &output) const;
 
-  // Expected O(1), worst-case O(n): removes a matching key.
+  // Expected O(1), worst-case O(n) time and O(1) auxiliary space.
   bool remove(const std::string &key);
 
   // O(1): returns the number of key/value pairs.
@@ -46,7 +46,7 @@ public:
   // O(1): checks whether the table is empty.
   bool isEmpty() const;
 
-  // O(n + bucketCount): releases all entries and resets the table.
+  // O(n + bucketCount) time and O(1) auxiliary space: clears all entries.
   void clear();
 };
 
