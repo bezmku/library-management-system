@@ -24,13 +24,13 @@ public:
   LinkedStack();
   ~LinkedStack();
 
-  // O(1): adds a value to the top of the stack.
+  // O(1) time and O(1) auxiliary space: adds a value to the top.
   void push(const std::string &value);
 
-  // O(1): removes the top value and copies it to output; false if empty.
+  // O(1) time and O(1) auxiliary space: removes the top value; false if empty.
   bool pop(std::string &output);
 
-  // O(1): copies the top value to output without removing it.
+  // O(1) time and O(1) auxiliary space: copies the top value without removing it.
   bool peek(std::string &output) const;
 
   // O(1): returns the number of stored values.
@@ -39,7 +39,7 @@ public:
   // O(1): checks whether the stack is empty.
   bool isEmpty() const;
 
-  // O(n): deletes all nodes.
+  // O(n) time and O(1) auxiliary space: deletes all nodes.
   void clear();
 };
 

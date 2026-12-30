@@ -28,17 +28,17 @@ private:
   MinHeap &operator=(const MinHeap &) = delete;
 
 public:
-  // O(capacity): allocates the initial raw array; minimum capacity is one.
+  // O(capacity) time and space: allocates the initial raw array; minimum is one.
   explicit MinHeap(int initialCapacity = 16);
   ~MinHeap();
 
-  // O(log n) amortized: inserts an entry, growing the raw array if needed.
+  // O(log n) amortized, O(n) on growth; O(1) auxiliary space, O(n) on growth.
   bool push(const DueDateEntry &entry);
 
-  // O(1): copies the earliest due entry without removing it.
+  // O(1) time and O(1) auxiliary space: copies the earliest entry.
   bool peek(DueDateEntry &output) const;
 
-  // O(log n): removes and copies the earliest due entry.
+  // O(log n) time and O(1) auxiliary space: removes and copies the earliest.
   bool pop(DueDateEntry &output);
 
   // O(1): returns the number of entries.
@@ -47,7 +47,7 @@ public:
   // O(1): checks whether the heap is empty.
   bool isEmpty() const;
 
-  // O(1): removes all entries while retaining allocated capacity.
+  // O(1) time and O(1) auxiliary space: empties while retaining capacity.
   void clear();
 };
 
