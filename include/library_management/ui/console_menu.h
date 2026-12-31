@@ -13,6 +13,9 @@ private:
   Library &library;
   std::istream &input;
   std::ostream &output;
+  std::string statusMessage(OperationStatus status) const;
+  void addBook();
+
 
   bool readLine(const std::string &prompt, std::string &value);
   bool readInteger(const std::string &prompt, int minimum, int maximum,
