@@ -5,11 +5,7 @@
 #include <stdexcept>
 #include <cctype>
 
-
-
 namespace library_management {
-
-  
 
 // Constructor
 ConsoleMenu::ConsoleMenu(
@@ -33,6 +29,7 @@ bool ConsoleMenu::readLine(
     return static_cast<bool>(std::getline(input, value));
 }
 
+// Reads and validates an integer
 bool ConsoleMenu::readInteger(
     const std::string &prompt,
     int minimum,
@@ -51,7 +48,6 @@ bool ConsoleMenu::readInteger(
             std::size_t position = 0;
             int number = std::stoi(line, &position);
 
-            // Check whether anything remains after the number.
             while (position < line.size() &&
                    std::isspace(static_cast<unsigned char>(line[position]))) {
                 position++;
@@ -80,10 +76,10 @@ bool ConsoleMenu::readInteger(
     }
 }
 
+// Displays the main menu
 void ConsoleMenu::showMainMenu() const
 {
     output << "\n========== LIBRARY MANAGEMENT SYSTEM ==========\n";
-
     output << "1. Add Book\n";
     output << "2. Search Book\n";
     output << "3. Edit Book\n";
@@ -99,17 +95,15 @@ void ConsoleMenu::showMainMenu() const
     output << "13. Save Data\n";
     output << "14. Load Data\n";
     output << "0. Exit\n";
-
     output << "Enter your choice: ";
 }
 
-
+// Main menu loop
 void ConsoleMenu::run()
 {
     int choice;
 
     while (true) {
-
         showMainMenu();
 
         if (!readInteger("", 0, 14, choice)) {
@@ -123,12 +117,12 @@ void ConsoleMenu::run()
         }
 
         switch (choice) {
-           case 1:
+            case 1:
                 addBook();
                 break;
 
             case 2:
-                output << "Search Book selected.\n";
+                searchBook();
                 break;
 
             case 3:
@@ -182,7 +176,7 @@ void ConsoleMenu::run()
     }
 }
 
-
+// Adds a new book
 void ConsoleMenu::addBook()
 {
     std::string id;
@@ -217,7 +211,20 @@ void ConsoleMenu::addBook()
     output << statusMessage(status) << '\n';
 }
 
+// Displays a book's details
+void ConsoleMenu::displayBook(const Book &book) const
+{
+    output << "\n---------- BOOK DETAILS ----------\n";
+    output << "ID: " << book.getId() << '\n';
+    output << "Title: " << book.getTitle() << '\n';
+    output << "Author: " << book.getAuthor() << '\n';
+    output << "ISBN: " << book.getIsbn() << '\n';
+    output << "Category: " << book.getCategory() << '\n';
+    output << "Total copies: " << book.getTotalCopies() << '\n';
+    output << "Available copies: " << book.getAvailableCopies() << '\n';
+}
 
+// Converts operation status into a readable message
 std::string ConsoleMenu::statusMessage(OperationStatus status) const
 {
     switch (status) {
@@ -255,7 +262,101 @@ std::string ConsoleMenu::statusMessage(OperationStatus status) const
     return "Unknown operation result.";
 }
 
+// Searches for books
+void ConsoleMenu::searchBook()
+{
+    int choice;
 
+    output << "\n========== SEARCH BOOK ==========\n";
+    output << "1. Search by ID\n";
+    output << "2. Search by ISBN\n";
+    output << "3. Search by Title\n";
+    output << "4. Search by Author\n";
+    output << "5. Search by Category\n";
+    output << "0. Back\n";
 
+    if (!readInteger("Enter choice: ", 0, 5, choice)) {
+        return;
+    }
+
+    if (choice == 0) {
+        return;
+    }
+
+    std::string searchValue;
+
+    if (choice == 1) {
+        if (!readLine("Enter book ID: ", searchValue)) return;
+    }
+    else if (choice == 2) {
+        if (!readLine("Enter ISBN: ", searchValue)) return;
+    }
+    else if (choice == 3) {
+        if (!readLine("Enter book title: ", searchValue)) return;
+    }
+    else if (choice == 4) {
+        if (!readLine("Enter author name: ", searchValue)) return;
+    }
+    else if (choice == 5) {
+        if (!readLine("Enter book category: ", searchValue)) return;
+    }
+
+    // Single-book searches
+    if (choice == 1 || choice == 2) {
+        Book book;
+        bool found = false;
+
+        if (choice == 1) {
+            found = library.findBookById(searchValue, book);
+        }
+        else {
+            found = library.findBookByIsbn(searchValue, book);
+        }
+
+        if (found) {
+            displayBook(book);
+        }
+        else {
+            output << "Book not found.\n";
+        }
+
+        return;
+    }
+
+    // Multiple-book searches
+    Book results[100];
+    int resultCount = 0;
+    bool found = false;
+
+    if (choice == 3) {
+        found = library.findBooksByTitle(
+            searchValue, results, 100, resultCount
+        );
+    }
+    else if (choice == 4) {
+        found = library.findBooksByAuthor(
+            searchValue, results, 100, resultCount
+        );
+    }
+    else if (choice == 5) {
+        found = library.findBooksByCategory(
+            searchValue, results, 100, resultCount
+        );
+    }
+
+    if (!found) {
+        output << "Search failed. Output capacity may be insufficient.\n";
+    }
+    else if (resultCount == 0) {
+        output << "No matching books found.\n";
+    }
+    else {
+        output << "\nFound " << resultCount << " book(s):\n";
+
+        for (int i = 0; i < resultCount; i++) {
+            displayBook(results[i]);
+        }
+    }
+}
 
 } // namespace library_management

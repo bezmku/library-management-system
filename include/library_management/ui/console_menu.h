@@ -10,23 +10,24 @@ namespace library_management {
 
 class ConsoleMenu {
 private:
-  Library &library;
-  std::istream &input;
-  std::ostream &output;
-  std::string statusMessage(OperationStatus status) const;
-  void addBook();
+    Library &library;
+    std::istream &input;
+    std::ostream &output;
 
+    std::string statusMessage(OperationStatus status) const;
 
-  bool readLine(const std::string &prompt, std::string &value);
-  bool readInteger(const std::string &prompt, int minimum, int maximum,
-                   int &value);
-  void showMainMenu() const;
+    void addBook();
+    void searchBook();
+    void displayBook(const Book &book) const;
+
+    bool readLine(const std::string &prompt, std::string &value);
+    bool readInteger(const std::string &prompt, int minimum, int maximum,
+                     int &value);
+    void showMainMenu() const;
 
 public:
-  ConsoleMenu(Library &library, std::istream &input, std::ostream &output);
-
-  // Runs the menu until the user chooses to exit or input ends.
-  void run();
+    ConsoleMenu(Library &library, std::istream &input, std::ostream &output);
+    void run();
 };
 
 } // namespace library_management
