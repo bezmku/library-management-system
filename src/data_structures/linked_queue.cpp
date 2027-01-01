@@ -1,4 +1,4 @@
-#include "../../include/library_management/data_structures/linked_queue.h"
+#include "library_management/data_structures/linked_queue.h"
 
 namespace library_management {
 

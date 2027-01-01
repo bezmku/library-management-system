@@ -60,5 +60,17 @@ foreach(test_name IN LISTS DATA_STRUCTURE_TESTS)
   add_test(NAME ${test_name}_test COMMAND ${test_name}_test)
 endforeach()
 
+add_executable(book_test tests/unit/domain/book_test.cpp)
+target_link_libraries(book_test PRIVATE library_management_core)
+add_test(NAME book_test COMMAND book_test)
+
+add_executable(member_test tests/unit/domain/member_test.cpp)
+target_link_libraries(member_test PRIVATE library_management_core)
+add_test(NAME member_test COMMAND member_test)
+
+add_executable(catalog_service_test tests/unit/catalog/catalog_service_test.cpp)
+target_link_libraries(catalog_service_test PRIVATE library_management_core)
+add_test(NAME catalog_service_test COMMAND catalog_service_test)
+
 add_executable(search_benchmark benchmarks/search_benchmark.cpp)
 target_link_libraries(search_benchmark PRIVATE library_management_core)

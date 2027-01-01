@@ -26,6 +26,31 @@ public:
   virtual void clear() = 0;
 };
 
+class InMemoryBookRepository : public BookRepository {
+private:
+  Book *records;
+  int recordCount;
+  int recordCapacity;
+
+  bool reserve(int capacity);
+
+public:
+  InMemoryBookRepository();
+  ~InMemoryBookRepository();
+
+  InMemoryBookRepository(const InMemoryBookRepository &) = delete;
+  InMemoryBookRepository &operator=(const InMemoryBookRepository &) = delete;
+
+  OperationStatus add(const Book &book);
+  OperationStatus update(const Book &book);
+  OperationStatus removeById(const std::string &id);
+  bool findById(const std::string &id, Book &output) const;
+  bool findByIsbn(const std::string &isbn, Book &output) const;
+  bool copyAll(Book *output, int capacity, int &copied) const;
+  int size() const;
+  void clear();
+};
+
 } // namespace library_management
 
 #endif
