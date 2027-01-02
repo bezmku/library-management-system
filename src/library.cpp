@@ -2,19 +2,13 @@
 
 namespace library_management {
 
-Library::Library(
-    CatalogService &catalog,
-    CirculationService &circulation,
-    ReportService &reports,
-    PersistenceService &persistence
-)
-    : catalog(catalog),
-      circulation(circulation),
-      reports(reports),
-      persistence(persistence)
-{
-    
-}
+Library::Library(CatalogService &catalog, CirculationService &circulation,
+                 ReportService &reports, PersistenceService &persistence,
+                 BookRepository &books, MemberRepository &members,
+                 LoanRepository &loans)
+    : catalog(catalog), circulation(circulation), reports(reports),
+      persistence(persistence), bookRepository(books),
+      memberRepository(members), loanRepository(loans) {}
 OperationStatus Library::addBook(const Book &book)
 {
     return catalog.addBook(book);
@@ -161,14 +155,14 @@ bool Library::copyMostPopularBooks(
     return reports.copyMostPopularBooks(output,capacity,copied);
 }
 
-bool Library::save(const std::string &filePath) const
-{
-    return false;
+bool Library::save(const std::string &filePath) const {
+  return persistence.save(filePath, bookRepository, memberRepository,
+                          loanRepository);
 }
 
-bool Library::load(const std::string &filePath)
-{
-    return false;
+bool Library::load(const std::string &filePath) {
+  return persistence.load(filePath, bookRepository, memberRepository,
+                          loanRepository);
 }
 
 

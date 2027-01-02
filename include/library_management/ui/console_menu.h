@@ -14,19 +14,51 @@ private:
     std::istream &input;
     std::ostream &output;
 
+    // Status message helper
     std::string statusMessage(OperationStatus status) const;
 
+    // Book operations
     void addBook();
     void searchBook();
+    void editBook();
+    void removeBook();
     void displayBook(const Book &book) const;
 
+    // Member operations
+    void addMember();
+    void editMember();
+    void removeMember();
+
+    // Circulation operations
+    void borrowBook();
+    void returnBook();
+    void reserveBook();
+    void cancelReservation();
+
+    // Other operations
+    void viewInventory();
+    void saveData();
+    void loadData();
+
+    // Input and menu helpers
     bool readLine(const std::string &prompt, std::string &value);
-    bool readInteger(const std::string &prompt, int minimum, int maximum,
-                     int &value);
+
+    bool readInteger(
+        const std::string &prompt,
+        int minimum,
+        int maximum,
+        int &value
+    );
+
     void showMainMenu() const;
 
 public:
-    ConsoleMenu(Library &library, std::istream &input, std::ostream &output);
+    ConsoleMenu(
+        Library &library,
+        std::istream &input,
+        std::ostream &output
+    );
+
     void run();
 };
 
